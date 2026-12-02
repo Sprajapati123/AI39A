@@ -63,8 +63,15 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  register() {
-    // TODO: implement register
-    throw UnimplementedError();
+  Future<String> register(String email, String password) async {
+    final user = await auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final userId = user.user?.uid;
+    if(userId == null){
+      throw Exception("unable to register");
+    }
+    return userId;
   }
 }

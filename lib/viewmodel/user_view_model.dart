@@ -1,0 +1,95 @@
+import 'package:ai39a/repository/user_repo.dart';
+import 'package:flutter/material.dart';
+
+class UserViewModel extends ChangeNotifier {
+  final UserRepo _userRepo;
+
+  UserViewModel({required UserRepo userRepo}) : _userRepo = userRepo;
+
+  bool _loading = false;
+
+  bool get loading => _loading;
+
+  setLoading(bool value) {
+    _loading = value;
+    notifyListeners();
+  }
+
+  String? _userId = "";
+
+  String? get userId => _userId;
+
+  setUserId(String value) {
+    _userId = value;
+    notifyListeners();
+  }
+
+  String? _error = "";
+
+  String? get error => _error;
+
+  setErrorMessage(String? value) {
+    _error = value;
+    notifyListeners();
+  }
+
+  Future<bool> login(String email, String password) async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      final uid = await _userRepo.login(email, password);
+      setUserId(uid);
+      return true;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> register(String email, String password) async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      final uid = await _userRepo.register(email, password);
+      setUserId(uid);
+      return true;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<bool> forgetPassword(String email) async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      await _userRepo.forgetPassword(email);
+      return true;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+
+  Future<bool> logout() async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      await _userRepo.logout();
+      return true;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+}

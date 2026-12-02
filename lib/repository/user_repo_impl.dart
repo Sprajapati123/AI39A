@@ -8,8 +8,8 @@ class UserRepoImpl implements UserRepo {
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
-  addUser() {
-    // TODO: implement addUser
+  Future<void> addUser(String id,UserModel model) {
+     // TODO: implement addUser
     throw UnimplementedError();
   }
 
@@ -26,9 +26,13 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<void> forgetPassword(String email) {
-    // TODO: implement forgetPassword
-    throw UnimplementedError();
+  Future<void> forgetPassword(String email) async{
+    return await auth.sendPasswordResetEmail(email: email);
+  }
+
+  @override
+  Future<void> logout() async{
+    return await auth.signOut();
   }
 
   @override
@@ -56,11 +60,7 @@ class UserRepoImpl implements UserRepo {
     return userId;
   }
 
-  @override
-  Future<void> logout() {
-    // TODO: implement logout
-    throw UnimplementedError();
-  }
+
 
   @override
   Future<String> register(String email, String password) async {

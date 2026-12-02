@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class UserRepo {
 
+
   Future<String> login(String email,String password);
   Future<void> forgetPassword(String email);
   //authentication

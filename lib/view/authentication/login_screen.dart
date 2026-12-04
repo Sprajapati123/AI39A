@@ -103,9 +103,6 @@ class _LoginScreenState extends State<LoginScreen> {
             decoration: InputDecoration(
               suffixIcon: IconButton(
                 onPressed: () {
-                  setState(() {
-                    visibility = !visibility;
-                  });
                 },
                 icon: Icon(
                   visibility == true ? Icons.visibility : Icons.visibility_off,

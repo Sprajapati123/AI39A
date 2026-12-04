@@ -8,30 +8,33 @@ class UserRepoImpl implements UserRepo {
   final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
-  Future<void> addUser(String id,UserModel model) {
-     // TODO: implement addUser
-    throw UnimplementedError();
+  Future<void> addUser(String id, UserModel model) async {
+    return await firestore
+        .collection("user")
+        .doc(id).set(model.toMap());
   }
 
   @override
-  Future<void> deleteUser(String id) {
-    // TODO: implement deleteUser
-    throw UnimplementedError();
+  Future<void> deleteUser(String id) async{
+    return await firestore
+        .collection("user")
+        .doc(id).delete();
   }
 
   @override
-  Future<void> editProfile(String id, UserModel model) {
-    // TODO: implement editProfile
-    throw UnimplementedError();
+  Future<void> editProfile(String id, UserModel model) async{
+    return await firestore
+        .collection("user")
+        .doc(id).update(model.toMap());
   }
 
   @override
-  Future<void> forgetPassword(String email) async{
+  Future<void> forgetPassword(String email) async {
     return await auth.sendPasswordResetEmail(email: email);
   }
 
   @override
-  Future<void> logout() async{
+  Future<void> logout() async {
     return await auth.signOut();
   }
 
@@ -54,13 +57,11 @@ class UserRepoImpl implements UserRepo {
       password: password,
     );
     final userId = user.user?.uid;
-    if(userId == null){
+    if (userId == null) {
       throw Exception("Invalid login");
     }
     return userId;
   }
-
-
 
   @override
   Future<String> register(String email, String password) async {
@@ -69,7 +70,7 @@ class UserRepoImpl implements UserRepo {
       password: password,
     );
     final userId = user.user?.uid;
-    if(userId == null){
+    if (userId == null) {
       throw Exception("unable to register");
     }
     return userId;

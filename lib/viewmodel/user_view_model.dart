@@ -8,9 +8,10 @@ class UserViewModel extends ChangeNotifier {
   UserViewModel({required UserRepo userRepo}) : _userRepo = userRepo;
 
   bool _visibility = false;
+
   bool get visibility => _visibility;
 
-  updateVisibility(bool value){
+  updateVisibility(bool value) {
     _visibility = value;
     notifyListeners();
   }
@@ -40,6 +41,42 @@ class UserViewModel extends ChangeNotifier {
   setErrorMessage(String? value) {
     _error = value;
     notifyListeners();
+  }
+
+  UserModel? _users;
+
+  UserModel? get users => _users;
+
+  List<UserModel>? _allUser;
+
+  List<UserModel>? get allUser => _allUser;
+
+  Future<void> getUserById(String id) async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      final data = await _userRepo.getUserById(id);
+      _users = data;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      _users = null;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  Future<void> getAllUser() async {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      final data = await _userRepo.getAllUser();
+      _allUser = data;
+    } on Exception catch (e) {
+      setErrorMessage(e.toString());
+      _allUser = null;
+    } finally {
+      setLoading(false);
+    }
   }
 
   Future<bool> login(String email, String password) async {
@@ -86,7 +123,6 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 
-
   Future<bool> logout() async {
     setLoading(true);
     setErrorMessage(null);
@@ -114,7 +150,6 @@ class UserViewModel extends ChangeNotifier {
       setLoading(false);
     }
   }
-
 
   Future<bool> deleteUser(String id) async {
     setLoading(true);

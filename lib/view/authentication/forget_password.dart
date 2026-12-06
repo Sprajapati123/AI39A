@@ -1,4 +1,7 @@
+import 'package:ai39a/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({super.key});
@@ -12,6 +15,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<UserViewModel>();
+
     return Scaffold(
       appBar: AppBar(),
       body: Column(
@@ -48,7 +53,16 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     backgroundColor: Colors.blue,
                     foregroundColor: Colors.white
                 ),
-                onPressed: () {}, child: Text("Forget Password")),
+                onPressed: () async{
+                  final res = await vm.forgetPassword(emailController.text);
+                  if(res){
+                   Fluttertoast.showToast(msg: "email link sent to ${emailController.text}");
+                   Navigator.pop(context);
+                  }else {
+                   Fluttertoast.showToast(msg: vm.error.toString());
+
+                  }
+                }, child: Text("Forget Password")),
           ),
         ],
       ),

@@ -2,6 +2,7 @@ import 'package:ai39a/model/user_model.dart';
 import 'package:ai39a/repository/user_repo.dart';
 import 'package:flutter/material.dart';
 
+
 class UserViewModel extends ChangeNotifier {
   final UserRepo _userRepo;
 

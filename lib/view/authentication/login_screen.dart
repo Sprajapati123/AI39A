@@ -1,6 +1,12 @@
+import 'dart:math';
+
 import 'package:ai39a/constants/app_images.dart';
+import 'package:ai39a/view/authentication/forget_password.dart';
+import 'package:ai39a/view/authentication/register_screen.dart';
 import 'package:ai39a/view/authentication/widgets/social_media_card.dart';
+import 'package:ai39a/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,6 +23,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final vm = context.watch<UserViewModel>();
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(backgroundColor: Colors.transparent),
@@ -102,8 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
             obscureText: visibility,
             decoration: InputDecoration(
               suffixIcon: IconButton(
-                onPressed: () {
-                },
+                onPressed: () {},
                 icon: Icon(
                   visibility == true ? Icons.visibility : Icons.visibility_off,
                 ),
@@ -128,19 +136,59 @@ class _LoginScreenState extends State<LoginScreen> {
 
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: [Text("Forget Password")],
+            children: [
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ForgetPasswordScreen(),
+                    ),
+                  );
+                },
+                child: Text("Forget Password"),
+              ),
+            ],
           ),
 
-          SizedBox(
-            height: 50,
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                backgroundColor: Colors.blue,
-                foregroundColor: Colors.white
-              ),
-                onPressed: () {}, child: Text("Log In")),
+          vm.loading
+              ? CircularProgressIndicator()
+              : SizedBox(
+                  height: 50,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () async {
+                      final success = await vm.login(
+                        emailController.text,
+                        passwordController.text,
+                      );
+                      if (success) {
+                        //navigate to dashboard
+                      } else {
+                        //toast message
+                      }
+                    },
+                    child: Text("Log In"),
+                  ),
+                ),
+
+          TextButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => RegisterScreen()),
+              );
+
+              Navigator.pop(context);
+            },
+            child: Text("Don't have an account? Sign up"),
           ),
         ],
       ),
@@ -151,4 +199,3 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-

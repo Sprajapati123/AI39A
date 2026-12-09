@@ -198,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 MaterialPageRoute(builder: (context) => RegisterScreen()),
               );
 
-              Navigator.pop(context);
+              // Navigator.pop(context);
             },
             child: Text("Don't have an account? Sign up"),
           ),

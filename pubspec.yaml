@@ -41,6 +41,7 @@ dependencies:
   provider: ^6.1.5+1
   fluttertoast:
   shared_preferences:
+  flutter_spinkit:
 
 
 

@@ -1,4 +1,10 @@
+import 'dart:math';
+
+import 'package:ai39a/model/user_model.dart';
+import 'package:ai39a/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -8,7 +14,6 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
   TextEditingController emailController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController addressController = TextEditingController();
@@ -19,6 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<UserViewModel>();
     return Scaffold(
       appBar: AppBar(),
       body: Column(
@@ -142,16 +148,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
             height: 50,
             width: double.infinity,
             child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8)),
-                    backgroundColor: Colors.blue,
-                    foregroundColor: Colors.white
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                onPressed: () {}, child: Text("Register")),
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () async {
+                final success = await vm.register(
+                  emailController.text,
+                  passwordController.text,
+                );
+                if (success) {
+                  final model = UserModel(
+                    id: vm.userId ?? "",
+                    name: nameController.text,
+                    address: addressController.text,
+                    contact: contactController.text,
+                    email: emailController.text,
+                  );
+                  final response = await vm.addUser(vm.userId ?? "", model);
+                  if (response) {
+                    Navigator.pop(context);
+                  } else {
+                    Fluttertoast.showToast(msg: vm.error.toString());
+                  }
+                } else {
+                  Fluttertoast.showToast(msg: vm.error.toString());
+                }
+              },
+              child: Text("Register"),
+            ),
           ),
-
-
         ],
       ),
     );

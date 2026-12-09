@@ -9,6 +9,7 @@ import 'package:ai39a/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -22,6 +23,14 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passwordController = TextEditingController();
 
   bool visibility = true;
+
+
+
+  saveToLocal(String uid) async{
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('userId', uid);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,6 +181,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         passwordController.text,
                       );
                       if (success) {
+                        saveToLocal(vm.userId ?? "");
                         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DashboardScreen(),));
                       } else {
                         Fluttertoast.showToast(msg: vm.error.toString());

@@ -1,4 +1,5 @@
 import 'package:ai39a/profile_screen.dart';
+import 'package:ai39a/view/home_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -16,6 +17,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+          onPressed: (){}, child: Icon(Icons.add),),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
         onTap: (index){
@@ -46,12 +49,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           });
         },
         children: [
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.red,
-            child: Text("0"),
-          ),
+         HomeScreen(),
           Container(
             height: 800,
             width: double.infinity,

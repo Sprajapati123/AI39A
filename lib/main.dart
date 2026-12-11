@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
 
         ChangeNotifierProvider<UserViewModel>(
           create: (context) =>
-              UserViewModel(userRepo: context.watch<UserRepo>()),
+              UserViewModel(userRepo: context.read<UserRepo>()),
         ),
       ],
       child: MaterialApp(

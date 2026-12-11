@@ -19,13 +19,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-          onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => AddProductScreen(),))
-            
-          }, child: Icon(Icons.add),),
+        onPressed: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => AddProductScreen(),))
+        }, child: Icon(Icons.add),),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-        onTap: (index){
+        onTap: (index) {
           setState(() {
             selectedIndex = index;
             controller.jumpToPage(index);
@@ -47,13 +47,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: PageView(
         controller: controller,
         physics: NeverScrollableScrollPhysics(),
-        onPageChanged: (index){
+        onPageChanged: (index) {
           setState(() {
             selectedIndex = index;
           });
         },
         children: [
-         HomeScreen(),
+          HomeScreen(),
           Container(
             height: 800,
             width: double.infinity,

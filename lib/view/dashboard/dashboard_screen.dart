@@ -1,6 +1,6 @@
 import 'package:ai39a/profile_screen.dart';
 import 'package:ai39a/view/add_product_screen.dart';
-import 'package:ai39a/view/home_screen.dart';
+import 'package:ai39a/view/dashboard/home_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {

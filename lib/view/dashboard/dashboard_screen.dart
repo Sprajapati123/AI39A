@@ -1,4 +1,6 @@
 import 'package:ai39a/profile_screen.dart';
+import 'package:ai39a/view/add_product_screen.dart';
+import 'package:ai39a/view/home_screen.dart';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -16,9 +18,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => AddProductScreen(),));
+        }, child: Icon(Icons.add),),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-        onTap: (index){
+        onTap: (index) {
           setState(() {
             selectedIndex = index;
             controller.jumpToPage(index);
@@ -40,18 +47,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       body: PageView(
         controller: controller,
         physics: NeverScrollableScrollPhysics(),
-        onPageChanged: (index){
+        onPageChanged: (index) {
           setState(() {
             selectedIndex = index;
           });
         },
         children: [
-          Container(
-            height: 800,
-            width: double.infinity,
-            color: Colors.red,
-            child: Text("0"),
-          ),
+          HomeScreen(),
           Container(
             height: 800,
             width: double.infinity,

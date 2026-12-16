@@ -2,6 +2,7 @@ import 'package:ai39a/view/dashboard/widgets/product_card.dart';
 import 'package:ai39a/viewmodel/product_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -43,12 +44,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           vm.loading
-              ? Center(
-                  child: SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(),
-                  ),
+              ? Shimmer.fromColors(
+                  baseColor: Colors.grey.shade300,
+                  highlightColor: Colors.grey.shade100,
+                  child: ListTile(
+                    title: Container(height: 10,width: 100, color: Colors.white),
+                    subtitle: Container(height: 10,width: 100, color: Colors.white),
+                    leading: Container(height: 50,width:50,color: Colors.white),
+                  )
                 )
               : vm.allProduct == null
               ? Text("No product to display")

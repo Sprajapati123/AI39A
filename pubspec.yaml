@@ -42,6 +42,8 @@ dependencies:
   fluttertoast:
   shared_preferences:
   flutter_spinkit:
+  shimmer:
+  flutter_slidable:
 
 
 

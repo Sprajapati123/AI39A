@@ -4,9 +4,12 @@ import 'package:ai39a/constants/app_images.dart';
 import 'package:ai39a/view/authentication/forget_password.dart';
 import 'package:ai39a/view/authentication/register_screen.dart';
 import 'package:ai39a/view/authentication/widgets/social_media_card.dart';
+import 'package:ai39a/view/dashboard/dashboard_screen.dart';
 import 'package:ai39a/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -20,6 +23,14 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passwordController = TextEditingController();
 
   bool visibility = true;
+
+
+
+  saveToLocal(String uid) async{
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('userId', uid);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,9 +181,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         passwordController.text,
                       );
                       if (success) {
-                        //navigate to dashboard
+                        saveToLocal(vm.userId ?? "");
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => DashboardScreen(),));
                       } else {
-                        //toast message
+                        Fluttertoast.showToast(msg: vm.error.toString());
                       }
                     },
                     child: Text("Log In"),
@@ -186,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 MaterialPageRoute(builder: (context) => RegisterScreen()),
               );
 
-              Navigator.pop(context);
+              // Navigator.pop(context);
             },
             child: Text("Don't have an account? Sign up"),
           ),

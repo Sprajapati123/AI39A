@@ -5,6 +5,7 @@ import 'package:ai39a/viewmodel/product_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 
 class AddProductScreen extends StatefulWidget {
   const AddProductScreen({super.key});
@@ -93,36 +94,36 @@ class _AddProductScreenState extends State<AddProductScreen> {
           vm.loading
               ? CircularProgressIndicator()
               : SizedBox(
-            height: 50,
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  height: 50,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () async {
+                      final model = ProductModel(
+                        id: "",
+                        name: nameController.text,
+                        price: double.parse(priceController.text),
+                        description: descController.text,
+                      );
+                      final success = await vm.addProduct(model);
+                      if (success) {
+                        Fluttertoast.showToast(
+                          msg: "product added successfully",
+                        );
+                        Navigator.pop(context);
+                      } else {
+                        Fluttertoast.showToast(msg: vm.error.toString());
+                      }
+                    },
+                    child: Text("Add Product"),
+                  ),
                 ),
-                backgroundColor: Colors.blue,
-                foregroundColor: Colors.white,
-              ),
-              onPressed: () async {
-                final model = ProductModel(
-                  id: "",
-                  name: nameController.text,
-                  price: double.parse(priceController.text),
-                  description: descController.text,
-                );
-                final success = await vm.addProduct(model);
-                if (success) {
-                  Fluttertoast.showToast(
-                    msg: "product added successfully",
-                  );
-                  Navigator.pop(context);
-                } else {
-                  Fluttertoast.showToast(msg: vm.error.toString());
-                }
-              },
-              child: Text("Add Product"),
-            ),
-          ),
         ],
       ),
     );

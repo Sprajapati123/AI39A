@@ -39,8 +39,11 @@ dependencies:
   firebase_auth:
   cloud_firestore:
   provider: ^6.1.5+1
-  flutter_spinkit: ^5.2.2
-  shared_preferences: ^2.5.6
+  fluttertoast:
+  shared_preferences:
+  flutter_spinkit:
+  shimmer:
+  flutter_slidable: ^5.2.0
 
 
 

@@ -8,7 +8,8 @@ import 'package:provider/provider.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class AddProductScreen extends StatefulWidget {
-  const AddProductScreen({super.key});
+  final productId;
+  const AddProductScreen({super.key,this.productId});
 
   @override
   State<AddProductScreen> createState() => _AddProductScreenState();
@@ -23,7 +24,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
   Widget build(BuildContext context) {
     final vm = context.read<ProductViewModel>();
     return Scaffold(
-      appBar: AppBar(title: Text("Add Product")),
+      appBar: AppBar(title: Text(widget.productId == null ? "Add Product" : "Update Product")),
       body: Column(
         children: [
           TextFormField(
@@ -105,23 +106,28 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       foregroundColor: Colors.white,
                     ),
                     onPressed: () async {
-                      final model = ProductModel(
-                        id: "",
-                        name: nameController.text,
-                        price: double.parse(priceController.text),
-                        description: descController.text,
-                      );
-                      final success = await vm.addProduct(model);
-                      if (success) {
-                        Fluttertoast.showToast(
-                          msg: "product added successfully",
+                      if(widget.productId == null ){
+                        final model = ProductModel(
+                          id: "",
+                          name: nameController.text,
+                          price: double.parse(priceController.text),
+                          description: descController.text,
                         );
-                        Navigator.pop(context);
-                      } else {
-                        Fluttertoast.showToast(msg: vm.error.toString());
+                        final success = await vm.addProduct(model);
+                        if (success) {
+                          Fluttertoast.showToast(
+                            msg: "product added successfully",
+                          );
+                          Navigator.pop(context);
+                        } else {
+                          Fluttertoast.showToast(msg: vm.error.toString());
+                        }
+                      }else{
+                        //update
                       }
+
                     },
-                    child: Text("Add Product"),
+                    child: Text(widget.productId == null ? "Add Product" : "Update Product"),
                   ),
                 ),
         ],

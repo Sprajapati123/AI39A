@@ -1,4 +1,5 @@
 import 'package:ai39a/model/product_model.dart';
+import 'package:ai39a/view/add_product_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
@@ -13,17 +14,21 @@ class ProductCard extends StatelessWidget {
       // Specify a key if the Slidable is dismissible.
       key: const ValueKey(0),
 
-
       // The end action pane is the one at the right or the bottom side.
-      endActionPane:  ActionPane(
+      endActionPane: ActionPane(
         motion: ScrollMotion(),
         children: [
-
           SlidableAction(
             // An action can be bigger than the others.
             flex: 2,
-            onPressed: (context){
-
+            onPressed: (context) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      AddProductScreen(productId: data?.id ?? ""),
+                ),
+              );
             },
             backgroundColor: Colors.green,
             foregroundColor: Colors.white,
@@ -31,9 +36,7 @@ class ProductCard extends StatelessWidget {
             label: 'Edit',
           ),
           SlidableAction(
-            onPressed: (context){
-
-            },
+            onPressed: (context) {},
             backgroundColor: Colors.red,
             foregroundColor: Colors.white,
             icon: Icons.delete,
@@ -44,7 +47,7 @@ class ProductCard extends StatelessWidget {
 
       // The child of the Slidable is what the user sees when the
       // component is not dragged.
-      child:  Card(
+      child: Card(
         child: ListTile(
           leading: Text("hello"),
           title: Text(
@@ -53,15 +56,11 @@ class ProductCard extends StatelessWidget {
           ),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("${data?.price}"),
-              Text("${data?.description}"),
-            ],
+            children: [Text("${data?.price}"), Text("${data?.description}")],
           ),
           trailing: Icon(Icons.star_border),
         ),
-      ));
-
-
+      ),
+    );
   }
 }

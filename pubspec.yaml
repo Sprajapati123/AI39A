@@ -44,6 +44,9 @@ dependencies:
   flutter_spinkit:
   shimmer:
   flutter_slidable:
+  cached_network_image:
+  image_picker:
+  cloudinary_public:
 
 
 

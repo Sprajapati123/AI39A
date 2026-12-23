@@ -33,6 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
+
               ClipRRect(
                 borderRadius: BorderRadius.circular(100),
                 child: Image.asset("assets/images/apple.png",

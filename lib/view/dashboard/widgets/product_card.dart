@@ -1,5 +1,6 @@
 import 'package:ai39a/model/product_model.dart';
 import 'package:ai39a/view/add_product_screen.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
@@ -49,7 +50,17 @@ class ProductCard extends StatelessWidget {
       // component is not dragged.
       child: Card(
         child: ListTile(
-          leading: Text("hello"),
+          leading: CachedNetworkImage(
+            height: 100,
+            width: 100,
+
+            imageUrl: data?.imageUrl ?? "https://media.istockphoto.com/id/1147544807/vector/thumbnail-image-vector-graphic.jpg?s=612x612&w=0&k=20&c=rnCKVbdxqkjlcs3xH87-9gocETqpspHFXu5dIGB4wuM=",
+
+            placeholder: (context, url) =>
+                const Center(child: CircularProgressIndicator()),
+
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          ),
           title: Text(
             data?.name ?? "----",
             style: TextStyle(fontWeight: FontWeight.bold),

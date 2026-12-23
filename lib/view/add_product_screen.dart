@@ -9,9 +9,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 class AddProductScreen extends StatefulWidget {
-  final id;
+  final productId;
 
-  const AddProductScreen({super.key, this.id});
+  const AddProductScreen({super.key, this.productId});
 
   @override
   State<AddProductScreen> createState() => _AddProductScreenState();
@@ -30,8 +30,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
     // TODO: implement initState
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final imageVm = context.read<ImageViewModel>();
-      if (widget.id != null) {
-        await context.read<ProductViewModel>().getProductById(widget.id);
+      if (widget.productId != null) {
+        await context.read<ProductViewModel>().getProductById(widget.productId);
         imageVm.setImageUrl(context.read<ProductViewModel>().product?.imageUrl);
       } else {
         imageVm.setImageUrl(null);
@@ -68,14 +68,14 @@ class _AddProductScreenState extends State<AddProductScreen> {
   Widget build(BuildContext context) {
     final vm = context.watch<ProductViewModel>();
     final imageVm = context.watch<ImageViewModel>();
-    if (widget.id != null && vm.product != null) {
+    if (widget.productId != null && vm.product != null) {
       nameController.text = "${vm.product?.name}";
       priceController.text = "${vm.product?.price}";
       descController.text = "${vm.product?.description}";
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.id == null ? "Add Product" : "Update Product"),
+        title: Text(widget.productId == null ? "Add Product" : "Update Product"),
       ),
       body: Column(
         children: [
@@ -102,7 +102,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 Fluttertoast.showToast(msg: "Please wait, image is uploading");
                 return;
               }
-              if (widget.id == null) {
+              if (widget.productId == null) {
                 //add
                 final model = ProductModel(
                   id: "",
@@ -120,7 +120,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
               } else {
                 //update
                 final model = ProductModel(
-                  id: widget.id,
+                  id: widget.productId,
                   name: nameController.text,
                   price: double.parse(priceController.text),
                   description: descController.text,
@@ -136,7 +136,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             },
             child: vm.loading
                 ? CircularProgressIndicator()
-                : Text(widget.id == null ? "Add Product" : "Update Product"),
+                : Text(widget.productId == null ? "Add Product" : "Update Product"),
           ),
         ],
       ),

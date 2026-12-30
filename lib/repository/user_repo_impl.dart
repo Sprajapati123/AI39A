@@ -4,28 +4,29 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class UserRepoImpl implements UserRepo {
-  final FirebaseAuth auth = FirebaseAuth.instance;
-  final FirebaseFirestore firestore = FirebaseFirestore.instance;
+  final FirebaseAuth auth;
+  final FirebaseFirestore firestore;
+
+  UserRepoImpl({FirebaseAuth? firebaseAuth, FirebaseFirestore? db})
+    : auth = firebaseAuth ?? FirebaseAuth.instance,
+      firestore = db ?? FirebaseFirestore.instance;
+
+  // final FirebaseAuth auth = FirebaseAuth.instance;
+  // final FirebaseFirestore firestore = FirebaseFirestore.instance;
 
   @override
   Future<void> addUser(String id, UserModel model) async {
-    return await firestore
-        .collection("user")
-        .doc(id).set(model.toMap());
+    return await firestore.collection("user").doc(id).set(model.toMap());
   }
 
   @override
-  Future<void> deleteUser(String id) async{
-    return await firestore
-        .collection("user")
-        .doc(id).delete();
+  Future<void> deleteUser(String id) async {
+    return await firestore.collection("user").doc(id).delete();
   }
 
   @override
-  Future<void> editProfile(String id, UserModel model) async{
-    return await firestore
-        .collection("user")
-        .doc(id).update(model.toMap());
+  Future<void> editProfile(String id, UserModel model) async {
+    return await firestore.collection("user").doc(id).update(model.toMap());
   }
 
   @override
@@ -39,24 +40,24 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<List<UserModel>> getAllUser() async{
+  Future<List<UserModel>> getAllUser() async {
     final data = await firestore.collection("user").get();
 
     List<UserModel> allUsers = [];
 
-    for(int i = 0;i< data.docs.length;i++){
+    for (int i = 0; i < data.docs.length; i++) {
       allUsers.add(UserModel.fromMap(data.docs[i].data()));
     }
     return allUsers;
   }
 
   @override
-  Future<UserModel> getUserById(String id) async{
+  Future<UserModel> getUserById(String id) async {
     final response = await firestore.collection("user").doc(id).get();
 
     final user = response.data();
 
-    if(user == null){
+    if (user == null) {
       throw Exception("unable to fetch user");
     }
     return UserModel.fromMap(user);

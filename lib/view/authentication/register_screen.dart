@@ -30,6 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: Column(
         children: [
           TextFormField(
+            key: Key("registerEmail"),
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -51,6 +52,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
           SizedBox(height: 20),
           TextFormField(
+            key: Key("registerPassword"),
             controller: passwordController,
             keyboardType: TextInputType.text,
             obscureText: visibility,
@@ -80,6 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           SizedBox(height: 20),
 
           TextFormField(
+            key: Key("registerName"),
             controller: nameController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -102,6 +105,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           SizedBox(height: 20),
 
           TextFormField(
+            key: Key("registerAddress"),
             controller: addressController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -124,6 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           SizedBox(height: 20),
 
           TextFormField(
+            key: Key("registerContact"),
             controller: contactController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -148,6 +153,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             height: 50,
             width: double.infinity,
             child: ElevatedButton(
+              key: Key("btnRegister"),
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),

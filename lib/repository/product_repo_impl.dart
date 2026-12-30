@@ -9,8 +9,9 @@ class ProductRepoImpl implements ProductRepo {
 
   final FirebaseFirestore firestore;
 
-  ProductRepoImpl({FirebaseFirestore ? db})
-      : firestore = db ?? FirebaseFirestore.instance;
+
+  ProductRepoImpl({FirebaseFirestore ? db,})
+        : firestore = db ?? FirebaseFirestore.instance;
 
   // final FirebaseFirestore firestore = FirebaseFirestore.instance;
 

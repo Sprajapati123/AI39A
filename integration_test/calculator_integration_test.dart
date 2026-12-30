@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ai39a/main.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:provider/provider.dart';
 
 import '../lib/calculator_screen.dart';
 
@@ -22,7 +23,11 @@ void main() {
       // Build our app and trigger a frame.
 
       IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-      await tester.pumpWidget(MaterialApp(home: CalculatorScreen()));
+      await tester.pumpWidget(MultiProvider(
+          providers: [
+
+          ],
+          child: MaterialApp(home: CalculatorScreen())));
 
       await tester.enterText(find.byKey(Key("num1")), "10");
 

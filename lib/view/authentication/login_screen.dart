@@ -96,6 +96,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
 
           TextFormField(
+            key: Key("loginEmail"),
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -117,6 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
           SizedBox(height: 20),
           TextFormField(
+            key: Key("loginPassword"),
             controller: passwordController,
             keyboardType: TextInputType.text,
             obscureText: visibility,
@@ -168,6 +170,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 50,
                   width: double.infinity,
                   child: ElevatedButton(
+                    key: Key("btnLogin"),
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -192,6 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
 
           TextButton(
+            key: Key("btnGoToRegister"),
             onPressed: () {
               Navigator.push(
                 context,
